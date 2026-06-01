@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String?  @db.VarChar(191)
+  email        String   @unique @db.VarChar(191)
+  passwordHash String?  @db.VarChar(255)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("user")
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.VarChar(191)
+  slug      String   @unique @db.VarChar(191)
+  excerpt   String?  @db.VarChar(255)
+  content   String   @db.Text
+  imageUrl  String?  @db.VarChar(2048)
+  imagePath String?  @db.VarChar(512)
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, createdAt])
+  @@map("post")
+}

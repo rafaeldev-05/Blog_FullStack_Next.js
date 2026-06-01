@@ -1,0 +1,3 @@
+ALTER TABLE `post`
+    ADD COLUMN `imageUrl` VARCHAR(2048) NULL,
+    ADD COLUMN `imagePath` VARCHAR(512) NULL;
